@@ -1,0 +1,5 @@
+Package {
+    name: "scent-of-blood"
+    version: "0.1.0"
+    entry: "scent_of_blood.main"
+}
