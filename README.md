@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Scent of Blood" width="280"></p>
+
 # Scent of Blood
 
 **Status:** ✅ CAST — built and verified 2026-12-25
