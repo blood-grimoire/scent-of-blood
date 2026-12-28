@@ -1,0 +1,20 @@
+# Blood Scanner baseline — accepted findings for scent-of-blood.
+#
+# Pass explicitly when scanning:  blood-scanner scan . --baseline blood-scanner-baseline.toml
+# (A baseline only takes effect when passed with --baseline; accepted
+# findings stop failing the run but KEEP their effect on the score.)
+#
+# The HARDCODED_SECRET entry covers both flagged literals in main.blood:
+# scent-of-blood is a secret scanner, and its test blocks feed synthetic
+# secret-shaped strings to scan_text(...) and assert they are detected
+# and never echoed. The literals are fabricated test data, not
+# credentials. (The baseline matches by rule + file, so one entry covers
+# both lines.) Re-verify at each re-verification round; entries expire
+# 2027-06-30.
+
+[[suppress]]
+rule = "HARDCODED_SECRET"
+path = "main.blood"
+reason = "Synthetic secret-shaped test fixtures in scan_text test blocks: a fabricated GitHub-token-shaped string at main.blood:181 ('github token is scented, never echoed') and a fabricated sk-key-shaped string at main.blood:201 ('sk keys and jwts are scented'), fed to the spell's own secret detector; test data, not credentials."
+owner = "terramike"
+expires = "2027-06-30"
