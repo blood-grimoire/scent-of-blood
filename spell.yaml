@@ -1,0 +1,27 @@
+name: scent-of-blood
+version: 0.1.0
+status: cast
+purpose: Scan piped content for secret-shaped lines and report only line, kind, and column — never the matched text.
+capabilities:
+  - std.sys.Stdio
+prohibited:
+  - network
+  - filesystem
+  - environment
+  - signing
+  - transaction_submission
+deterministic: true
+inputs:
+  stdin: the content itself, one line at a time; no command line
+outputs:
+  stdout: one SCENT line per finding (line, kind, column), then FINDINGS <n> — or the single line CLEAN
+  exit_code: 1 when anything is found, 0 when clean
+limits:
+  input_bytes: 1048576
+  execution_ms: 1000
+verification:
+  unit_tests: { required: true, result: "pass, 5 of 5" }
+  negative_tests: { required: true, result: "pass, a clean file reports CLEAN with exit 0 and a planted file reports findings with exit 1" }
+  property_tests: { required: true, result: "pass, the detector set is exercised per kind in the unit tests" }
+  independent_implementation: { required: true, result: "pass, the Python host scent.py verify agrees on the fixture files" }
+  independent_review: { required: true, result: pending }

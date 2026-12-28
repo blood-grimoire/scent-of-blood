@@ -1,0 +1,3 @@
+service notes
+aws_key = AKIAIOSFODNN7EXAMPLE
+remember to water the plants
