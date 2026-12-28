@@ -18,3 +18,10 @@ path = "main.blood"
 reason = "Synthetic secret-shaped test fixtures in scan_text test blocks: a fabricated GitHub-token-shaped string at main.blood:181 ('github token is scented, never echoed') and a fabricated sk-key-shaped string at main.blood:201 ('sk keys and jwts are scented'), fed to the spell's own secret detector; test data, not credentials."
 owner = "terramike"
 expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "scent_of_blood"
+reason = "The committed binary is the spell's documented distribution: README.md and SKILL.md instruct piping content to ./scent_of_blood directly, and scent.py invokes the binary in place. Removing it would break the documented usage; it is rebuilt from main.blood with the pinned toolchain."
+owner = "terramike"
+expires = "2027-06-30"

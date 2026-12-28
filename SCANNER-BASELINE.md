@@ -31,3 +31,11 @@ line drift does not break it.)
 Entries expire 2027-06-30 and are re-argued at each re-verification
 round.
 
+## NATIVE_BINARY_COMMITTED × 1 — the documented way to run the spell
+
+The `scent_of_blood` binary at the repo root is not build residue:
+`README.md` and `SKILL.md` tell the user to pipe content to it
+(`scent_of_blood < content.txt`, "the binary alone"), and the Python
+host `scent.py` invokes it in place. Removing it would break the
+spell's documented usage, so it stays, documented here. It is built
+from `main.blood` with the pinned 0.0.23 toolchain.
