@@ -1,6 +1,6 @@
 Package {
     name: "scent-of-blood"
     version: "0.1.0"
-    toolchain: "0.0.29"
+    toolchain: "0.0.30"
     entry: "scent_of_blood.main"
 }
